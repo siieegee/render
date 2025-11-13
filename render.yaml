@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: usad-tool-api
+    env: python
+    plan: free
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r render/requirements.txt
+    startCommand: bash render/start.sh
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.6
+      - key: ALLOWED_ORIGINS
+        value: https://your-frontend.render.com
+      - key: APP_VERSION
+        value: 1.0.0
+
